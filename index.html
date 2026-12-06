@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hh-mail-ingest</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 6rem;
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  .sub { opacity: .7; margin-top: 0; }
+  h2 { font-size: 1.05rem; margin-top: 2.2rem; }
+  ul { padding-left: 1.2rem; }
+  code { font-size: .9em; background: rgba(128,128,128,.15); padding: .1em .35em; border-radius: 3px; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .7; }
+</style>
+</head>
+<body>
+
+<h1>hh-mail-ingest</h1>
+<p class="sub">A personal, single-user tool that collects job vacancies out of hh.ru alert emails.</p>
+
+<h2>What it is</h2>
+<p>
+  hh.ru sends «Автопоиск» digest emails listing new vacancies that match a saved
+  search. This tool reads those digests from a single label in its owner's own
+  Gmail mailbox, pulls out the vacancy links and job titles, and writes them to a
+  list on the owner's own computer, so they can be reviewed in one place instead
+  of one email at a time.
+</p>
+<p>
+  It exists because hh.ru ended public API access for job seekers on
+  15 December 2025, which left the alert emails as the remaining way to collect
+  one's own search results.
+</p>
+
+<h2>Who it is for</h2>
+<p>
+  One person: the owner of the mailbox it reads. It is not a product, it is not
+  offered to anyone else, there are no other users and no accounts to sign up for.
+</p>
+
+<h2>How it works</h2>
+<ul>
+  <li>It runs on the owner's own computer, started by the owner.</li>
+  <li>It authenticates to Gmail as the owner, using Google's OAuth with the
+      read-only scope <code>gmail.readonly</code>.</li>
+  <li>It asks Gmail only for messages carrying one label, and reads those messages
+      to find <code>hh.ru/vacancy/…</code> links.</li>
+  <li>It writes the resulting job titles and links to a local file.</li>
+  <li>There is no server, no hosted component, and no third party involved.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>See the <a href="privacy.html">privacy policy</a>.</p>
+
+<footer>
+  This page exists to satisfy Google's requirement that an OAuth application
+  publish a homepage and a privacy policy. Questions: open an issue on this
+  repository.
+</footer>
+
+</body>
+</html>

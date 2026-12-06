@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — hh-mail-ingest</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 6rem;
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  .sub { opacity: .7; margin-top: 0; }
+  h2 { font-size: 1.05rem; margin-top: 2.2rem; }
+  ul { padding-left: 1.2rem; }
+  code { font-size: .9em; background: rgba(128,128,128,.15); padding: .1em .35em; border-radius: 3px; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .7; }
+</style>
+</head>
+<body>
+
+<h1>Privacy policy</h1>
+<p class="sub">hh-mail-ingest · last updated 6 December 2026</p>
+
+<h2>Summary</h2>
+<p>
+  hh-mail-ingest is a personal tool with a single user: the owner of the Gmail
+  mailbox it reads. It runs on that person's own computer. It does not transmit
+  their data to anyone, including its author, and there is no server to send it
+  to.
+</p>
+
+<h2>What data it accesses</h2>
+<p>
+  With the user's consent it uses the Google OAuth scope
+  <code>https://www.googleapis.com/auth/gmail.readonly</code>, which permits
+  reading Gmail messages and settings. In use, the tool requests only messages
+  carrying one label chosen by the user — the label their own Gmail filter
+  applies to hh.ru job-alert digests — and reads the contents of those messages.
+</p>
+<p>
+  Google grants this scope over the whole mailbox; the narrowing to one label is
+  the tool's own behaviour, not a restriction Google enforces. The scope is
+  read-only: the tool cannot send, delete, or alter mail.
+</p>
+
+<h2>What it does with that data</h2>
+<p>From each digest it extracts:</p>
+<ul>
+  <li>hh.ru vacancy links, reduced to the plain form
+      <code>https://hh.ru/vacancy/&lt;id&gt;</code> — the tracking parameters hh
+      attaches, which include an identifier tied to the user's hh account, are
+      discarded and never stored;</li>
+  <li>the job title shown as the link's text.</li>
+</ul>
+<p>
+  These are written to a file on the user's own computer. The identifiers of
+  messages already read are stored locally too, so the same digest is not
+  processed twice. Nothing else from any message is kept.
+</p>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>No data is sent to the author of the tool or to any third party.</li>
+  <li>There is no server, database, hosting, or cloud storage. The only copy of
+      the data is on the user's own machine.</li>
+  <li>No analytics, telemetry, tracking, advertising, or profiling.</li>
+  <li>Nothing is sold, shared, or disclosed; there is no one to disclose it to.</li>
+  <li>No Google user data is used to develop, improve, or train any artificial
+      intelligence or machine learning model.</li>
+</ul>
+
+<h2>Credentials</h2>
+<p>
+  The OAuth client credentials and refresh token are stored only in a local
+  configuration file on the user's own computer and are never transmitted
+  anywhere except to Google's own authentication endpoints.
+</p>
+
+<h2>Retention and deletion</h2>
+<p>
+  Retention is entirely in the user's hands: the extracted links and the local
+  state file can be deleted at any time by deleting those files. Access can be
+  withdrawn at any time at
+  <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>,
+  which immediately and permanently revokes the tool's ability to read the
+  mailbox.
+</p>
+
+<h2>Limited Use</h2>
+<p>
+  The use of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+  including the Limited Use requirements.
+</p>
+
+<h2>Changes</h2>
+<p>
+  If this policy changes, the revised version replaces this page and the date
+  above is updated.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Open an issue on this repository on GitHub.
+</p>
+
+<footer><a href="index.html">← hh-mail-ingest</a></footer>
+
+</body>
+</html>
